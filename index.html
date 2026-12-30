@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Agent CRM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Community Agent CRM</h1>
+    <p>Outreach pipeline for paid Discord / Telegram community admins. Sample data only.</p>
+  </div>
+  <div class="actions">
+    <button id="exportBtn">Export CSV</button>
+    <label class="fileBtn">Import CSV<input type="file" id="importFile" accept=".csv" hidden></label>
+    <button id="resetBtn" class="ghost">Reset sample</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel">
+  <div class="row between">
+    <h2>Pipeline</h2>
+    <span id="goalText" class="muted"></span>
+  </div>
+  <div class="progress"><div id="goalBar"></div></div>
+  <div class="funnel" id="funnel"></div>
+</section>
+
+<section class="grid">
+  <div class="panel">
+    <h2>Top hot leads</h2>
+    <ol id="hotLeads" class="hot"></ol>
+  </div>
+  <div class="panel">
+    <h2>Follow-ups due</h2>
+    <ul id="followUps" class="plain"></ul>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="row between wrap">
+    <h2>Leads</h2>
+    <div class="row wrap">
+      <input id="search" type="search" placeholder="Search handle, community, niche">
+      <select id="tierFilter">
+        <option value="">All tiers</option><option>A</option><option>B</option><option>C</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+      </select>
+    </div>
+  </div>
+  <div class="tableWrap">
+    <table>
+      <thead><tr>
+        <th>Lead</th><th>Score</th><th>Tier</th><th>Followers</th><th>Platform</th>
+        <th>Price</th><th>Contacts</th><th>Status</th><th>Next action</th><th></th>
+      </tr></thead>
+      <tbody id="leadRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid">
+  <form class="panel" id="addForm">
+    <h2>Add lead</h2>
+    <label>X handle<input name="handle" required placeholder="example_admin"></label>
+    <label>Community<input name="community" placeholder="Example Signals"></label>
+    <label>Followers<input name="followers" type="number" min="0" value="3000"></label>
+    <label>Platform
+      <select name="platform"><option>both</option><option>discord</option><option>telegram</option></select>
+    </label>
+    <label>Price / month (USD)<input name="price" type="number" min="0" value="50"></label>
+    <label>Telegram handle<input name="telegram" placeholder="example_admin_tg"></label>
+    <label class="check"><input name="manualPayment" type="checkbox" checked> Manual payment signs</label>
+    <label class="check"><input name="hasCheckout" type="checkbox"> Already has checkout system</label>
+    <button type="submit">Add lead</button>
+  </form>
+
+  <div class="panel" id="dmPanel">
+    <h2>DM Center</h2>
+    <p class="muted" id="dmLeadName">Select a lead to prepare a message. A human always sends it.</p>
+    <textarea id="dmText" rows="9"></textarea>
+    <div class="row wrap">
+      <button id="copyDm">Copy DM</button>
+      <button id="openX" class="ghost">Open X</button>
+      <button id="openTelegram" class="ghost">Open Telegram</button>
+      <button id="markSent" class="ghost">Mark contacted</button>
+    </div>
+    <p class="muted small">No automated sending. Personalize every message before sending.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Public demo build. Real prospect data belongs in a private system, never in this repo.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

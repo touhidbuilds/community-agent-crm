@@ -1,0 +1,10 @@
+.env
+*.env
+!.env.example
+node_modules/
+__pycache__/
+# Real prospect data never goes in this public repo
+data/
+private/
+*.db
+*_leads.csv
